@@ -1,116 +1,77 @@
-# 🚢 Titanic Survival Prediction with Random Forest
+# 🚢 Titanic Survival Prediction — Random Forest Classifier
 
-> **Classic Kaggle competition: predicting passenger survival on the Titanic using a Random Forest classifier.**
+Binary classification model to predict passenger survival on the Titanic using engineered features and a tuned Random Forest classifier.
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Random%20Forest-orange.svg)](https://scikit-learn.org/)
-[![Kaggle](https://img.shields.io/badge/Kaggle-Competition-20BEFF.svg)](https://www.kaggle.com/c/titanic)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)]()
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.3+-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
----
+## Problem Statement
 
-## 📖 About the Project
+Given demographic and travel information about Titanic passengers, predict whether a passenger survived (1) or not (0). This is the classic [Kaggle Titanic competition](https://www.kaggle.com/c/titanic).
 
-This project tackles the famous **[Kaggle Titanic: Machine Learning from Disaster](https://www.kaggle.com/c/titanic)** competition. Using passenger data (age, sex, class, fare, etc.), we build a **Random Forest** classifier to predict which passengers survived the sinking of the Titanic.
+## Approach
 
-Random Forest was chosen for its robustness to overfitting, ability to handle mixed data types, and built-in feature importance — making it an excellent choice for this type of structured classification problem.
+1. **Feature Engineering** — Title extraction from names, family size, age×class interaction, age/sex categories, cabin presence flag
+2. **Outlier Handling** — IQR-based winsorization (1st/99th percentile)
+3. **Missing Value Imputation** — Age filled by median per title group; categorical NAs filled by mode
+4. **Encoding** — Label encoding for binary columns, one-hot encoding for multi-category columns
+5. **Model Training** — Random Forest with GridSearchCV (5-fold CV)
 
----
+## Results
 
-## 🎯 Problem Statement
+| Model | Accuracy | Details |
+|-------|----------|---------|
+| Random Forest (default) | ~80.4% | Baseline with default hyperparameters |
+| Random Forest (tuned) | **82.7%** | GridSearchCV over max_depth, max_features, n_estimators, min_samples_split |
 
-**Binary classification**: Predict whether a passenger survived (`1`) or did not survive (`0`) the Titanic disaster.
-
----
-
-## 📋 Key Features Used
+## Engineered Features
 
 | Feature | Description |
-|---|---|
-| `Pclass` | Ticket class (1st, 2nd, 3rd) |
-| `Sex` | Gender of passenger |
-| `Age` | Age in years |
-| `SibSp` | # of siblings/spouses aboard |
-| `Parch` | # of parents/children aboard |
-| `Fare` | Passenger fare |
-| `Embarked` | Port of embarkation (C, Q, S) |
+|---------|-------------|
+| `NEW_CABIN_BOOL` | Whether cabin number is recorded |
+| `NEW_FAMILY_SIZE` | SibSp + Parch + 1 |
+| `NEW_AGE_PCLASS` | Age × Passenger Class (interaction) |
+| `NEW_TITLE` | Title extracted from passenger name (Mr, Mrs, Miss, etc.) |
+| `NEW_IS_ALONE` | Whether the passenger traveled alone |
+| `NEW_AGE_CAT` | Age category: young (<18), mature (18–55), senior (56+) |
+| `NEW_SEX_CAT` | Combined sex + age category |
 
----
+## Tech Stack
 
-## ✨ Key Features
+- **Python 3.8+** — Core language
+- **Pandas / NumPy** — Data manipulation
+- **Scikit-learn** — Random Forest, GridSearchCV, metrics
+- **Seaborn / Matplotlib** — Visualization
+- **Missingno** — Missing data visualization
 
-- **Random Forest Classifier**: Ensemble method for robust predictions
-- **Feature Engineering**: Title extraction from names, family size, cabin deck
-- **Missing Value Imputation**: Age and Embarked filled intelligently
-- **Feature Importance Plot**: Understand what drives survival predictions
-- **Cross-Validation**: K-Fold validation for reliable performance estimates
-
----
-
-## 🔧 Tech Stack
-
-| Tool | Purpose |
-|---|---|
-| Python | Core language |
-| Scikit-learn | Random Forest model |
-| Pandas, NumPy | Data manipulation |
-| Matplotlib / Seaborn | Visualization |
-| Jupyter Notebook | Interactive development |
-
----
-
-## 📦 Project Structure
+## Project Structure
 
 ```
 Titanic_ML_Random_Forest/
-│
-├── notebooks/
-│   └── titanic_random_forest.ipynb   # Main analysis & modeling notebook
-├── data/
-│   ├── train.csv                      # Training data (from Kaggle)
-│   └── test.csv                       # Test data (from Kaggle)
-├── submissions/
-│   └── submission.csv                 # Kaggle submission file
+├── helpers/
+│   ├── __init__.py
+│   ├── data_prep.py          # Outlier detection, imputation, encoding utilities
+│   └── eda.py                # EDA summary and visualization functions
+├── titanic_prediction_random_forest.py  # Main ML pipeline
 ├── requirements.txt
 └── README.md
 ```
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ```bash
-# Clone the repository
 git clone https://github.com/eboekenh/Titanic_ML_Random_Forest.git
 cd Titanic_ML_Random_Forest
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Run the notebook
-jupyter notebook notebooks/titanic_random_forest.ipynb
 ```
 
-> **Note**: Download the dataset from [Kaggle](https://www.kaggle.com/c/titanic/data) and place `train.csv` and `test.csv` in the `data/` folder.
+Download `train.csv` from the [Kaggle Titanic competition](https://www.kaggle.com/c/titanic/data) and place it in the project root.
 
----
+```bash
+python titanic_prediction_random_forest.py
+```
 
-## 📊 Approach
+## License
 
-1. **Exploratory Data Analysis** — Survival rates by class, sex, age, and fare
-2. **Feature Engineering** — Extract titles, create FamilySize, fill missing values
-3. **Model Training** — Random Forest with hyperparameter tuning
-4. **Evaluation** — Accuracy, confusion matrix, classification report
-5. **Submission** — Generate predictions for Kaggle leaderboard
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 👤 Author
-
-**[@eboekenh](https://github.com/eboekenh)**
+MIT

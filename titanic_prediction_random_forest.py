@@ -5,7 +5,6 @@ from matplotlib import pyplot as plt
 import missingno as msno
 import os
 from sklearn.metrics import accuracy_score
-from sklearn.neighbors import LocalOutlierFactor
 
 pd.pandas.set_option('display.max_columns', None)
 pd.set_option('display.float_format', lambda x: '%.3f' % x)
@@ -151,12 +150,12 @@ y_pred = rf_model.predict(X_test)
 
 # train hatası
 y_pred = rf_model.predict(X_train)
-accuracy=np.sqrt(accuracy_score(y_train, y_pred))
+accuracy=accuracy_score(y_train, y_pred)
 print("Accuracy:%.2f%%" % (accuracy * 100.0))
 
 # test hatası
 y_pred = rf_model.predict(X_test)
-accuracy=np.sqrt(accuracy_score(y_test, y_pred))
+accuracy=accuracy_score(y_test, y_pred)
 print("Accuracy:%.2f%%" % (accuracy * 100.0))
 
 
